@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d20">
+    <title>Connect Four | Neon Arcade</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+    <header class="topbar">
+        <a href="#" class="brand" id="brandHome">
+            <span class="brand-icon">●</span> CONNECT<span>4</span>
+        </a>
+        <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">🔊</button>
+    </header>
+
+    <main>
+        <!-- WELCOME SCREEN -->
+        <section class="welcome-screen" id="homeScreen">
+            <div class="welcome-content">
+                <div class="eyebrow">✦ THE ULTIMATE ARCADE CHALLENGE ✦</div>
+                <h1>CONNECT <span>FOUR</span></h1>
+                <p class="tagline">Think Smart. Connect Four. Win Big!</p>
+
+                <div class="hero-board" aria-hidden="true">
+                    <div class="hero-token red"></div>
+                    <div class="hero-token yellow"></div>
+                    <div class="hero-token yellow"></div>
+                    <div class="hero-token red"></div>
+                    <div class="hero-token yellow"></div>
+                    <div class="hero-token red"></div>
+                    <div class="hero-token red"></div>
+                    <div class="hero-token yellow"></div>
+                    <div class="hero-token red"></div>
+                    <div class="hero-token yellow"></div>
+                    <div class="hero-token yellow"></div>
+                    <div class="hero-token red"></div>
+                </div>
+
+                <button class="primary-btn" id="startBtn">
+                    START GAME <span>➜</span>
+                </button>
+
+                <button class="secondary-btn" id="rulesBtn">HOW TO PLAY ?</button>
+
+                <div class="welcome-footer">
+                    <span>👥 2 PLAYERS</span>
+                    <span>⚡ QUICK MATCH</span>
+                    <span>🏆 BE THE CHAMPION</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAME SCREEN -->
+        <section class="game-screen hidden" id="gameScreen">
+
+            <div class="game-heading">
+                <div class="eyebrow">✦ NEON ARCADE ✦</div>
+                <h2>LET'S <span>PLAY!</span></h2>
+                <p>Take your turn and connect four tokens to win.</p>
+            </div>
+
+            <div class="scoreboard">
+                <div class="score-card red-card">
+                    <div class="player-symbol red-symbol"></div>
+                    <div>
+                        <small>PLAYER 1</small>
+                        <h3>RED</h3>
+                    </div>
+                    <strong id="redScore">0</strong>
+                </div>
+
+                <div class="score-card draw-card">
+                    <div>
+                        <small>TOTAL</small>
+                        <h3>DRAWS</h3>
+                    </div>
+                    <strong id="drawScore">0</strong>
+                </div>
+
+                <div class="score-card yellow-card">
+                    <div class="player-symbol yellow-symbol"></div>
+                    <div>
+                        <small>PLAYER 2</small>
+                        <h3>YELLOW</h3>
+                    </div>
+                    <strong id="yellowScore">0</strong>
+                </div>
+            </div>
+
+            <div class="turn-box" id="turnBox">
+                <div class="turn-token red-symbol" id="turnToken"></div>
+                <div>
+                    <small id="turnLabel">PLAYER 1'S TURN</small>
+                    <h3 id="turnText">RED PLAYER</h3>
+                </div>
+                <span class="turn-indicator"></span>
+            </div>
+
+            <div class="game-layout">
+                <div class="board-container">
+                    <div class="board-top">
+                        <span>⬇</span>
+                        <span>⬇</span>
+                        <span>⬇</span>
+                        <span>⬇</span>
+                        <span>⬇</span>
+                        <span>⬇</span>
+                        <span>⬇</span>
+                    </div>
+                    <div class="game-board" id="gameBoard"
+                         role="group" aria-label="Connect Four game board">
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-controls">
+                <button class="control-btn" id="undoBtn">↶ UNDO</button>
+                <button class="control-btn restart-btn" id="restartBtn">⟳ RESTART</button>
+                <button class="control-btn" id="newGameBtn">✦ NEW GAME</button>
+                <button class="control-btn home-btn" id="homeBtn">⌂ HOME</button>
+            </div>
+
+            <p class="game-tip">💡 TIP: Plan your moves and block your opponent!</p>
+        </section>
+    </main>
+
+    <!-- RULES MODAL -->
+    <div class="modal-overlay" id="rulesModal">
+        <div class="modal">
+            <button class="close-btn" id="closeRules">✕</button>
+            <div class="modal-icon">🎮</div>
+            <h2>HOW TO <span>PLAY</span></h2>
+            <div class="rules-list">
+                <p><b>01.</b> Two players take turns dropping tokens.</p>
+                <p><b>02.</b> Player 1 plays with RED tokens.</p>
+                <p><b>03.</b> Player 2 plays with YELLOW tokens.</p>
+                <p><b>04.</b> Click any column to drop your token.</p>
+                <p><b>05.</b> Connect four tokens horizontally, vertically or diagonally to win!</p>
+                <p><b>06.</b> If the board fills up without a winner, it's a draw.</p>
+            </div>
+            <button class="primary-btn modal-start" id="modalStart">GOT IT! LET'S PLAY</button>
+        </div>
+    </div>
+
+    <!-- RESULT MODAL -->
+    <div class="modal-overlay" id="resultModal">
+        <div class="modal result-modal">
+            <div class="modal-icon" id="resultIcon">🏆</div>
+            <h2 id="resultTitle">PLAYER WINS!</h2>
+            <p id="resultMessage">Congratulations!</p>
+            <button class="primary-btn" id="playAgainBtn">PLAY AGAIN ↗</button>
+            <button class="secondary-btn" id="resultHomeBtn">BACK TO HOME</button>
+        </div>
+    </div>
+
+    <!-- RESTART CONFIRMATION -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal">
+            <div class="modal-icon">⚠️</div>
+            <h2>RESTART <span>GAME?</span></h2>
+            <p>Your current round will be cleared. Scores will remain unchanged.</p>
+            <div class="modal-actions">
+                <button class="primary-btn" id="confirmRestart">YES, RESTART</button>
+                <button class="secondary-btn" id="cancelRestart">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <footer>
+        <p>© 2026 CONNECT FOUR | BUILT FOR THE LOVE OF GAMING ✦</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
